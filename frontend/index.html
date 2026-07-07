@@ -1,25 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Resume Roast AI</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
+
 <body>
 
     <div class="container">
 
-        <h1>Resume Roast AI</h1>
+        <h1>🔥 Resume Roast AI</h1>
+
+        <p class="subtitle">
+            Upload your resume and let AI roast it with honest feedback,
+            improvements and suggestions.
+        </p>
 
         <div class="card">
 
-            <label>Select Resume (PDF)</label>
-            <input type="file" id="resume" accept=".pdf">
+            <!-- Upload Resume -->
+            <label>
+                <i class="fa-solid fa-file-pdf"></i>
+                Upload Resume
+            </label>
 
-            <br><br>
+            <div class="upload-area">
 
-            <label>Select Job Role</label>
+                <input
+                    type="file"
+                    id="resume"
+                    accept=".pdf"
+                    hidden>
+
+                <label for="resume" class="upload-label">
+
+                    <i class="fa-solid fa-cloud-arrow-up upload-icon"></i>
+
+                    <h3>Upload Your Resume</h3>
+
+                    <p>Drag & Drop your PDF here</p>
+
+                    <span>or Click to Browse</span>
+
+                </label>
+
+            </div>
+
+            <!-- Selected File Name -->
+            <p id="fileName">No file selected</p>
+
+            <!-- Job Role -->
+            <label>
+                <i class="fa-solid fa-briefcase"></i>
+                Select Job Role
+            </label>
 
             <select id="role">
                 <option>Software Engineer</option>
@@ -32,19 +77,31 @@
                 <option>Full Stack Developer</option>
             </select>
 
-            <br><br>
-
+            <!-- Analyze Button -->
             <button id="analyzeBtn">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
                 Analyze Resume
             </button>
 
         </div>
 
+        <!-- Loading -->
+        <div id="loading" style="display:none;">
+            🤖 AI is analyzing your resume...
+        </div>
+
+        <!-- Result -->
         <div id="result"></div>
+
+        <!-- Footer -->
+        <footer>
+            Built with ❤️ using FastAPI • Groq AI • HTML • CSS • JavaScript
+        </footer>
 
     </div>
 
     <script src="script.js"></script>
 
 </body>
+
 </html>
